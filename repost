@@ -1,0 +1,45 @@
+local Library = loadstring(Game:HttpGet("https://raw.githubusercontent.com/bloodball/-back-ups-for-libs/main/wizard"))()
+local Window = Library:NewWindow("Script")
+ 
+local Tab = Window:NewSection("Credits: TGMANKASKE")
+
+Tab:CreateToggle("Auto Finish", function(no)
+_G.Getsd = no
+while _G.Getsd== true do
+    wait() 
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+
+local function teleportToArrow()
+    local arrow = workspace:FindFirstChild("Arrow")
+    if arrow and arrow:IsA("BasePart") then
+        local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+        humanoidRootPart.CFrame = arrow.CFrame + Vector3.new(0, 3, 0) 
+    else
+        warn("Arrow não encontrado ou não é uma BasePart.")
+    end
+end
+
+teleportToArrow()
+
+end
+end)
+
+Tab:CreateButton("Get Tools From GF", function()
+
+for i = 1, 6 do
+	local args = { i }
+	game:GetService("ReplicatedStorage"):WaitForChild("Give_gift"):FireServer(unpack(args))
+	wait(0.1) -- Pequeno intervalo entre os envios (ajuste se quiser instantâneo)
+end
+
+end)
+
+Tab:CreateButton("Get Random Tools", function()
+
+
+game:GetService("ReplicatedStorage"):WaitForChild("claimLuckyBlockRE"):FireServer()
+
+end)
